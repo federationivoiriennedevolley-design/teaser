@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAN 2026 — TEASER — Zone 3 Ouagadougou</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Teko:wght@300;400;600;700&family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rouge: #EF2B22;
+  --vert:  #20A832;
+  --or:    #FFCC00;
+  --noir:  #080806;
+  --creme: #FFF8E7;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #000;
+  font-family: 'Barlow Condensed', sans-serif;
+  overflow: hidden;
+  cursor: none;
+}
+
+/* ===================== CURSEUR CUSTOM ===================== */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--or);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform .1s;
+  mix-blend-mode: difference;
+}
+
+/* ===================== SCÈNE PRINCIPALE ===================== */
+#scene {
+  position: fixed;
+  inset: 0;
+  background: var(--noir);
+  overflow: hidden;
+}
+
+/* Grain texture overlay */
+#scene::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ===================== FOND ANIMÉ ===================== */
+.bg-layer {
+  position: absolute; inset: 0;
+  background: var(--noir);
+}
+
+/* Drapeau en fond très subtil */
+.bg-flag {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+.bg-flag-rouge {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: var(--rouge);
+}
+.bg-flag-vert {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: var(--vert);
+}
+
+/* Particules flottantes */
+.particles {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatP linear infinite;
+  opacity: 0;
+}
+@keyframes floatP {
+  0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* Lignes de scan */
+.scan-lines {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 3px,
+    rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Vignette */
+.vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 40%, rgba(0,0,0,0.85) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ===================== FLASH D'OUVERTURE ===================== */
+#flash {
+  position: absolute; inset: 0;
+  background: white;
+  z-index: 100;
+  animation: flashIn 0.8s ease forwards;
+}
+@keyframes flashIn {
+  0%   { opacity: 1; }
+  40%  { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+
+/* ===================== SÉQUENCE TEASING ===================== */
+/* Chaque .slide est une étape du teaser */
+.slide {
+  position: absolute; inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.6s ease;
+  text-align: center;
+  padding: 5vw;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* -------- SLIDE 0 : QUESTION -------- */
+#s0 .big-question {
+  font-family: 'Barlow Condensed';
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  font-weight: 300;
+  letter-spacing: 10px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  animation: fadeInUp 1s ease both;
+}
+#s0 .big-question span {
+  color: var(--or);
+  font-weight: 700;
+}
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(30px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* -------- SLIDE 1 : CONTINENT -------- */
+#s1 .continent-text {
+  font-family: 'Bebas Neue';
+  font-size: clamp(4rem, 14vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: 4px;
+  animation: glitch 0.1s steps(1) 3;
+  color: white;
+}
+@keyframes glitch {
+  0%   { clip-path: inset(0 0 90% 0); transform: translateX(-4px); color: var(--rouge); }
+  33%  { clip-path: inset(30% 0 40% 0); transform: translateX(4px); color: white; }
+  66%  { clip-path: inset(70% 0 10% 0); transform: translateX(-2px); color: var(--vert); }
+  100% { clip-path: none; transform: translateX(0); color: white; }
+}
+#s1 .sub-africa {
+  font-family: 'Barlow Condensed';
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  letter-spacing: 10px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-top: 1rem;
+  animation: fadeInUp 1s 0.3s ease both;
+}
+
+/* -------- SLIDE 2 : BURKINA -------- */
+#s2 .bande-rouge {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: var(--rouge);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: revealBand 0.5s ease forwards;
+}
+#s2 .bande-verte {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: var(--vert);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation: revealBand 0.5s 0.1s ease forwards;
+}
+@keyframes revealBand {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+#s2 .country-name {
+  position: relative;
+  z-index: 2;
+  font-family: 'Bebas Neue';
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  letter-spacing: 6px;
+  color: white;
+  text-shadow: 0 0 60px rgba(0,0,0,0.5);
+  animation: zoomIn 0.6s 0.3s cubic-bezier(.17,.67,.3,1.3) both;
+}
+#s2 .star-center {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(2rem, 6vw, 4rem);
+  animation: spinIn 0.8s 0.5s cubic-bezier(.17,.67,.3,1.3) both;
+  filter: drop-shadow(0 0 20px rgba(255,200,0,0.8));
+}
+@keyframes zoomIn {
+  from { opacity:0; transform: scale(0.5); }
+  to   { opacity:1; transform: scale(1); }
+}
+@keyframes spinIn {
+  from { opacity:0; transform: rotate(-180deg) scale(0); }
+  to   { opacity:1; transform: rotate(0deg) scale(1); }
+}
+
+/* -------- SLIDE 3 : OUAGA -------- */
+#s3 .ouaga-wrap {
+  position: relative;
+}
+#s3 .ouaga-city {
+  font-family: 'Bebas Neue';
+  font-size: clamp(3rem, 10vw, 7rem);
+  letter-spacing: 4px;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--or) 0%, #ffaa00 50%, var(--rouge) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: revealLeft 0.7s cubic-bezier(.22,.61,.36,1) both;
+}
+#s3 .ouaga-sub {
+  font-family: 'Barlow Condensed';
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  letter-spacing: 8px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  animation: fadeInUp 0.5s 0.4s both;
+}
+#s3 .mosque-silhouette {
+  margin-top: 2rem;
+  opacity: 0.6;
+  animation: fadeInUp 0.8s 0.6s both;
+}
+@keyframes revealLeft {
+  from { opacity:0; transform: translateX(-60px) skewX(5deg); }
+  to   { opacity:1; transform: translateX(0) skewX(0); }
+}
+
+/* -------- SLIDE 4 : REVEAL FINAL -------- */
+#s4 {
+  background: transparent;
+}
+#s4 .final-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(239,43,34,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(32,168,50,0.1) 0%, transparent 50%),
+    var(--noir);
+  animation: bgPulse 3s ease-in-out infinite;
+}
+@keyframes bgPulse {
+  0%,100% { opacity:1; }
+  50%     { opacity:0.8; }
+}
+
+/* Motif kente border */
+#s4 .kente-top, #s4 .kente-bottom {
+  position: absolute;
+  left:0; right:0;
+  height: 10px;
+  z-index: 2;
+}
+#s4 .kente-top {
+  top: 0;
+  background: repeating-linear-gradient(90deg,
+    var(--rouge) 0, var(--rouge) 14px,
+    var(--or) 14px, var(--or) 28px,
+    var(--vert) 28px, var(--vert) 42px,
+    #000 42px, #000 56px
+  );
+}
+#s4 .kente-bottom {
+  bottom: 0;
+  background: repeating-linear-gradient(90deg,
+    var(--vert) 0, var(--vert) 14px,
+    var(--or) 14px, var(--or) 28px,
+    var(--rouge) 28px, var(--rouge) 42px,
+    #000 42px, #000 56px
+  );
+}
+
+#s4 .final-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+#s4 .final-can {
+  display: block;
+  font-family: 'Barlow Condensed';
+  font-size: clamp(0.65rem, 1.8vw, 0.9rem);
+  letter-spacing: 10px;
+  color: rgba(255,220,100,0.6);
+  text-transform: uppercase;
+  animation: fadeInUp 0.6s 0.1s both;
+}
+#s4 .final-zone {
+  display: block;
+  font-family: 'Bebas Neue';
+  font-size: clamp(5rem, 18vw, 12rem);
+  line-height: 0.85;
+  color: white;
+  letter-spacing: 6px;
+  animation: zoomIn 0.7s 0.2s cubic-bezier(.17,.67,.3,1.3) both;
+  text-shadow:
+    0 0 80px rgba(239,43,34,0.4),
+    0 0 160px rgba(32,168,50,0.2);
+}
+#s4 .final-elim {
+  display: inline-block;
+  font-family: 'Teko';
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--or);
+  text-transform: uppercase;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,200,0,0.3);
+  padding: 0.3rem 1.5rem;
+  margin: 0.5rem 0 0;
+  animation: fadeInUp 0.5s 0.5s both;
+}
+#s4 .final-line {
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rouge), var(--or), var(--vert));
+  margin: 1rem auto;
+  animation: expandLine 0.8s 0.7s ease both;
+}
+@keyframes expandLine {
+  from { width: 0; }
+  to   { width: min(300px, 60vw); }
+}
+#s4 .final-city {
+  display: block;
+  font-family: 'Bebas Neue';
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: 5px;
+  color: white;
+  animation: fadeInUp 0.6s 0.9s both;
+}
+#s4 .final-date {
+  display: block;
+  font-family: 'Barlow Condensed';
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  letter-spacing: 5px;
+  color: rgba(255,220,150,0.7);
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+  animation: fadeInUp 0.6s 1.1s both;
+}
+
+/* Compte à rebours */
+#s4 .countdown-wrap {
+  margin-top: 1.8rem;
+  animation: fadeInUp 0.6s 1.3s both;
+}
+#s4 .countdown-label {
+  font-family: 'Barlow Condensed';
+  font-size: clamp(0.6rem, 1.5vw, 0.75rem);
+  letter-spacing: 6px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+#s4 .countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  align-items: flex-end;
+}
+.cd-unit {
+  text-align: center;
+}
+.cd-num {
+  display: block;
+  font-family: 'Bebas Neue';
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1;
+  color: white;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.2rem 0.6rem;
+  min-width: clamp(55px, 10vw, 80px);
+  border-radius: 2px;
+  transition: color 0.3s ease;
+}
+.cd-label {
+  display: block;
+  font-family: 'Barlow Condensed';
+  font-size: clamp(0.5rem, 1.3vw, 0.65rem);
+  letter-spacing: 3px;
+  color: rgba(255,200,100,0.5);
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+.cd-sep {
+  font-family: 'Bebas Neue';
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: rgba(255,200,0,0.3);
+  margin-bottom: 0.6rem;
+}
+
+/* Bouton rejouer */
+#s4 .replay-btn {
+  margin-top: 1.5rem;
+  display: inline-block;
+  font-family: 'Teko';
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.4rem 1.2rem;
+  border-radius: 2px;
+  cursor: pointer;
+  background: none;
+  transition: all 0.3s;
+  animation: fadeInUp 0.5s 2s both;
+}
+#s4 .replay-btn:hover {
+  color: var(--or);
+  border-color: var(--or);
+  background: rgba(255,200,0,0.05);
+  cursor: pointer;
+}
+
+/* -------- INDICATEUR D'ÉTAPE -------- */
+#progress-dots {
+  position: fixed;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+.pdot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.pdot.active {
+  background: var(--or);
+  width: 22px;
+  border-radius: 3px;
+}
+
+/* -------- SKIP -------- */
+#skip-btn {
+  position: fixed;
+  top: 5%;
+  right: 4%;
+  font-family: 'Barlow Condensed';
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.4rem 0.9rem;
+  border-radius: 2px;
+  cursor: pointer;
+  z-index: 50;
+  transition: all 0.3s;
+}
+#skip-btn:hover {
+  color: var(--or);
+  border-color: rgba(255,200,0,0.3);
+}
+
+/* -------- CLICK TO NEXT -------- */
+#next-hint {
+  position: fixed;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Barlow Condensed';
+  font-size: 0.62rem;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.18);
+  text-transform: uppercase;
+  z-index: 50;
+  animation: blinkHint 2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes blinkHint {
+  0%,100% { opacity:0.4; }
+  50%      { opacity:0.9; }
+}
+
+/* -------- LOGO COIN -------- */
+#corner-logo {
+  position: fixed;
+  top: 5%;
+  left: 4%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.corner-flag {
+  display: flex;
+  flex-direction: column;
+  width: 18px;
+  height: 14px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.corner-flag div:nth-child(1) { flex:1; background: var(--rouge); }
+.corner-flag div:nth-child(2) { flex:1; background: var(--vert); }
+.corner-logo-text {
+  font-family: 'Teko';
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+}
+
+/* Pulsation fond sur slide finale */
+.pulse-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,200,0,0.1);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: pulseExpand 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes pulseExpand {
+  0%   { width:100px; height:100px; opacity:0.5; }
+  100% { width:min(80vw,80vh); height:min(80vw,80vh); opacity:0; }
+}
+.pulse-ring:nth-child(2) { animation-delay: 1s; }
+.pulse-ring:nth-child(3) { animation-delay: 2s; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<div id="scene">
+  <div class="bg-layer"></div>
+  <div class="bg-flag" id="bgFlag">
+    <div class="bg-flag-rouge"></div>
+    <div class="bg-flag-vert"></div>
+  </div>
+  <div class="scan-lines"></div>
+  <div class="particles" id="particles"></div>
+  <div class="vignette"></div>
+
+  <!-- Flash d'ouverture -->
+  <div id="flash"></div>
+
+  <!-- ===== SLIDE 0 : accroche ===== -->
+  <div class="slide active" id="s0">
+    <p class="big-question">L'Afrique du Football<br><span>se donne rendez-vous</span></p>
+  </div>
+
+  <!-- ===== SLIDE 1 : continent ===== -->
+  <div class="slide" id="s1">
+    <div class="continent-text">AFRIQUE</div>
+    <p class="sub-africa">Coupe d'Afrique des Nations · 2026</p>
+  </div>
+
+  <!-- ===== SLIDE 2 : drapeau Burkina ===== -->
+  <div class="slide" id="s2">
+    <div class="bande-rouge"></div>
+    <div class="bande-verte"></div>
+    <div class="star-center">⭐</div>
+    <div class="country-name">BURKINA FASO</div>
+  </div>
+
+  <!-- ===== SLIDE 3 : Ouagadougou ===== -->
+  <div class="slide" id="s3">
+    <div class="ouaga-wrap">
+      <div class="ouaga-city">OUAGADOUGOU</div>
+      <p class="ouaga-sub">La Capitale · Cœur de l'Afrique de l'Ouest</p>
+      <!-- Mosquée silhouette SVG -->
+      <svg class="mosque-silhouette" viewBox="0 0 400 110" xmlns="http://www.w3.org/2000/svg" width="min(360px,70vw)" fill="rgba(255,255,255,0.15)">
+        <rect x="150" y="30" width="100" height="80"/>
+        <polygon points="150,30 200,5 250,30"/>
+        <rect x="115" y="45" width="34" height="65"/>
+        <polygon points="115,45 132,22 149,45"/>
+        <rect x="251" y="45" width="34" height="65"/>
+        <polygon points="251,45 268,22 285,45"/>
+        <rect x="50" y="65" width="22" height="45"/>
+        <polygon points="50,65 61,46 72,65"/>
+        <rect x="328" y="65" width="22" height="45"/>
+        <polygon points="328,65 339,46 350,65"/>
+        <rect x="20" y="82" width="360" height="28"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===== SLIDE 4 : REVEAL FINAL ===== -->
+  <div class="slide" id="s4">
+    <div class="final-bg"></div>
+    <div class="kente-top"></div>
+    <div class="kente-bottom"></div>
+    <div class="pulse-ring"></div>
+    <div class="pulse-ring"></div>
+    <div class="pulse-ring"></div>
+
+    <div class="final-content">
+      <span class="final-can">Coupe d'Afrique des Nations · Qualifications Officielles</span>
+      <span class="final-zone">ZONE 3</span>
+      <span class="final-elim">Éliminatoires</span>
+      <div class="final-line"></div>
+      <span class="final-city">OUAGADOUGOU · BURKINA FASO</span>
+      <span class="final-date">15 – 21 Juin 2026</span>
+
+      <!-- Compte à rebours -->
+      <div class="countdown-wrap">
+        <span class="countdown-label">Le coup d'envoi dans</span>
+        <div class="countdown">
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-j">—</span>
+            <span class="cd-label">Jours</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-h">—</span>
+            <span class="cd-label">Heures</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-m">—</span>
+            <span class="cd-label">Minutes</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-s">—</span>
+            <span class="cd-label">Secondes</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="replay-btn" id="replayBtn">↺ Revoir le teaser</button>
+    </div>
+  </div>
+</div>
+
+<!-- UI permanente -->
+<div id="corner-logo">
+  <div class="corner-flag"><div></div><div></div></div>
+  <span class="corner-logo-text">CAN 2026</span>
+</div>
+<button id="skip-btn" onclick="goToSlide(4)">Passer →</button>
+<div id="next-hint" id="nextHint">Appuyer pour continuer</div>
+<div id="progress-dots">
+  <div class="pdot active" onclick="goToSlide(0)"></div>
+  <div class="pdot" onclick="goToSlide(1)"></div>
+  <div class="pdot" onclick="goToSlide(2)"></div>
+  <div class="pdot" onclick="goToSlide(3)"></div>
+  <div class="pdot" onclick="goToSlide(4)"></div>
+</div>
+
+<script>
+/* ===== CURSEUR ===== */
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+
+/* ===== PARTICULES ===== */
+const colors = ['#EF2B22','#20A832','#FFCC00','#ffffff'];
+const container = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 5 + 2;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${6+Math.random()*8}s;
+    animation-delay:${Math.random()*8}s;
+  `;
+  container.appendChild(p);
+}
+
+/* ===== SLIDES ===== */
+const slides = document.querySelectorAll('.slide');
+const dots   = document.querySelectorAll('.pdot');
+const hint   = document.getElementById('next-hint');
+const skip   = document.getElementById('skip-btn');
+let current  = 0;
+let auto;
+
+const timings = [2800, 2400, 2200, 2400, Infinity];
+
+function goToSlide(n) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = Math.max(0, Math.min(n, slides.length - 1));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+
+  // Fond drapeau sur slide 2
+  document.getElementById('bgFlag').style.opacity = (current === 2) ? '0.18' : '0';
+
+  // Cache hint sur dernière slide
+  hint.style.display = (current === slides.length - 1) ? 'none' : 'block';
+  skip.style.display = (current === slides.length - 1) ? 'none' : 'block';
+
+  clearTimeout(auto);
+  if (current < slides.length - 1) {
+    auto = setTimeout(() => goToSlide(current + 1), timings[current]);
+  }
+}
+
+// Click pour avancer
+document.getElementById('scene').addEventListener('click', () => {
+  if (current < slides.length - 1) goToSlide(current + 1);
+});
+
+// Replay
+document.getElementById('replayBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  goToSlide(0);
+});
+
+// Start auto
+auto = setTimeout(() => goToSlide(1), timings[0]);
+
+/* ===== COMPTE À REBOURS ===== */
+function updateCountdown() {
+  const target = new Date('2026-06-15T00:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    ['cd-j','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '00');
+    return;
+  }
+  const j = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-j').textContent = String(j).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
